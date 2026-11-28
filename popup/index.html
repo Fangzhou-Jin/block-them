@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Block Them</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <h1>Block Them</h1>
+        <p class="sub">X · 一键拉黑列表</p>
+      </div>
+      <span class="badge" id="platform-badge">X</span>
+    </header>
+
+    <section class="add-row">
+      <input
+        id="handle-input"
+        type="text"
+        placeholder="@handle 或 https://x.com/user"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="add-btn" type="button">添加</button>
+    </section>
+
+    <p class="hint" id="status-msg" hidden></p>
+
+    <section class="toolbar">
+      <button id="block-all-btn" type="button" class="primary">一键拉黑全部</button>
+      <button id="clear-done-btn" type="button" class="ghost">清除已完成</button>
+    </section>
+
+    <section>
+      <h2>待拉黑 <span id="queue-count">0</span></h2>
+      <ul id="queue-list" class="list"></ul>
+      <p class="empty" id="queue-empty">列表为空，先添加用户</p>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>最近已拉黑 <span id="history-count">0</span></h2>
+        <button id="clear-history-btn" type="button" class="ghost tiny">清空</button>
+      </div>
+      <ul id="history-list" class="list history"></ul>
+      <p class="empty" id="history-empty">暂无记录</p>
+    </section>
+
+    <footer class="footer">
+      需已登录 x.com；批量拉黑会串行执行以防限流。
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

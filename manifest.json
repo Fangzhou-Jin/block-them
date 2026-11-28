@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Block Them",
+  "version": "0.1.0",
+  "description": "在 X 头像旁一键拉黑，并支持可管理的一键拉黑列表。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Block Them",
+    "default_popup": "popup/index.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["storage", "cookies", "tabs", "scripting"],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://x.com/*", "https://twitter.com/*"],
+      "js": ["platforms/x.js", "content/x.js"],
+      "css": ["content/x.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+.bt-block-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: 4px;
+  padding: 0;
+  border: 1px solid rgba(231, 233, 234, 0.35);
+  border-radius: 999px;
+  background: rgba(15, 20, 25, 0.55);
+  color: #e74343;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  vertical-align: middle;
+  z-index: 2;
+}
+
+.bt-block-btn:hover {
+  background: rgba(231, 67, 67, 0.18);
+  border-color: rgba(231, 67, 67, 0.65);
+  transform: scale(1.05);
+}
+
+.bt-block-btn:disabled {
+  cursor: default;
+  opacity: 0.75;
+  transform: none;
+}
+
+.bt-block-btn svg {
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+.bt-block-btn.is-blocked {
+  color: #00ba7c;
+  border-color: rgba(0, 186, 124, 0.5);
+  background: rgba(0, 186, 124, 0.12);
+}
+
+.bt-block-btn.is-loading {
+  color: #1d9bf0;
+  border-color: rgba(29, 155, 240, 0.45);
+}
+
+.bt-block-btn.is-loading svg {
+  animation: bt-spin 0.8s linear infinite;
+}
+
+.bt-block-btn.is-error {
+  color: #ff7a00;
+  border-color: rgba(255, 122, 0, 0.55);
+}
+
+.bt-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+.bt-avatar-wrap > .bt-block-btn {
+  position: absolute;
+  right: -6px;
+  bottom: -4px;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  background: rgba(15, 20, 25, 0.9);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.bt-avatar-wrap > .bt-block-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.bt-profile-btn-slot {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+}
+
+.bt-toast {
+  position: fixed;
+  right: 16px;
+  bottom: 24px;
+  z-index: 99999;
+  max-width: 280px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(15, 20, 25, 0.92);
+  color: #e7e9ea;
+  font: 13px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.bt-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bt-toast.is-error {
+  border: 1px solid rgba(231, 67, 67, 0.55);
+}
+
+.bt-toast.is-ok {
+  border: 1px solid rgba(0, 186, 124, 0.45);
+}
+
+@keyframes bt-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
