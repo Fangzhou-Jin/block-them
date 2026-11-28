@@ -1,5 +1,7 @@
 # Block Them
 
+[English](README.en.md)
+
 Chrome 扩展：在 X（Twitter）头像旁一键拉黑，并提供可管理的一键拉黑列表。拉黑走你已登录账号的官方黑名单接口。
 
 ## 安装
